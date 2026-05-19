@@ -9,11 +9,19 @@ async function main() {
   const repAddress = await reputationSystem.getAddress();
   console.log("ReputationSystem:", repAddress);
 
-  const PredictionMarket = await ethers.getContractFactory("PredictionMarket");
-  const predictionMarket = await PredictionMarket.deploy(repAddress);
-  await predictionMarket.waitForDeployment();
-  const marketAddress = await predictionMarket.getAddress();
-  console.log("PredictionMarket:", marketAddress);
+  // const PredictionMarket = await ethers.getContractFactory("PredictionMarket");
+  // const predictionMarket = await PredictionMarket.deploy(repAddress);
+  // await predictionMarket.waitForDeployment();
+  // const marketAddress = await predictionMarket.getAddress();
+  // console.log("PredictionMarket:", marketAddress);
+
+  // await reputationSystem.setPredictionMarket(marketAddress);
+
+  const WorldCupBetting = await ethers.getContractFactory("WorldCupBetting");
+  const worldCupBetting = await WorldCupBetting.deploy(repAddress);
+  await worldCupBetting.waitForDeployment();
+  const marketAddress = await worldCupBetting.getAddress();
+  console.log("WorldCupBetting:", marketAddress);
 
   await reputationSystem.setPredictionMarket(marketAddress);
   console.log("Connected contracts");
@@ -25,7 +33,8 @@ async function main() {
   console.log("Mock USDC:", usdcAddress);
 
   console.log("\n=== SAVE THESE ADDRESSES ===");
-  console.log("NEXT_PUBLIC_PREDICTION_MARKET_ADDRESS=", marketAddress);
+  // console.log("NEXT_PUBLIC_PREDICTION_MARKET_ADDRESS=", marketAddress);
+  console.log("WORLD_CUP_BETTING_ADDRESS=", marketAddress);
   console.log("NEXT_PUBLIC_REPUTATION_SYSTEM_ADDRESS=", repAddress);
   console.log("NEXT_PUBLIC_MOCK_USDC_ADDRESS=", usdcAddress);
 }

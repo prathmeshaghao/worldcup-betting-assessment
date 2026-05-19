@@ -28,11 +28,11 @@ Follow any extra rules you were given (for example whether you may read other co
 
 2. If Hardhat prints **HH801** and asks for missing toolbox packages, install the versions it lists, then try again.
 
-3. Optional compile:
+;; 3. Optional compile:d
 
-   ```bash
-   npx hardhat compile
-   ```
+```bash
+npx hardhat compile
+```
 
 ---
 
@@ -55,15 +55,15 @@ You may read **`test/WorldCupBetting.assessment.test.ts`** to see what is expect
 
 The tests call the public API on `WorldCupBetting` and check revert strings in several places. Implement behavior that matches what those tests do.
 
-| Area | Functions to implement |
-| --- | --- |
-| Lifecycle | `createMarket`, `placeBet`, `resolveMarket`, `claimWinnings` |
-| Access | Only the market's arbitrator may resolve; only the owner may `withdrawFees` |
-| Time | Allow bets while `block.timestamp < resolutionTime`; allow resolution only when `block.timestamp >= resolutionTime` |
-| Collateral | `tokenAddress == address(0)` means native ETH (`msg.value`); otherwise use ERC20 `transferFrom` / `transfer` on that token |
-| Fees | Take a **2%** platform fee on the winning payout path; track it in `getAvailableFees` and pay it out via `withdrawFees` |
-| Secondary market | `listPosition`, `buyPosition` (and `cancelListing` exists on the stub for parity) |
-| Reputation | From `claimWinnings`, call `ReputationSystem.updateReputation` for both winning and losing claims, as the tests assume |
+| Area             | Functions to implement                                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Lifecycle        | `createMarket`, `placeBet`, `resolveMarket`, `claimWinnings`                                                               |
+| Access           | Only the market's arbitrator may resolve; only the owner may `withdrawFees`                                                |
+| Time             | Allow bets while `block.timestamp < resolutionTime`; allow resolution only when `block.timestamp >= resolutionTime`        |
+| Collateral       | `tokenAddress == address(0)` means native ETH (`msg.value`); otherwise use ERC20 `transferFrom` / `transfer` on that token |
+| Fees             | Take a **2%** platform fee on the winning payout path; track it in `getAvailableFees` and pay it out via `withdrawFees`    |
+| Secondary market | `listPosition`, `buyPosition` (and `cancelListing` exists on the stub for parity)                                          |
+| Reputation       | From `claimWinnings`, call `ReputationSystem.updateReputation` for both winning and losing claims, as the tests assume     |
 
 Revert messages the tests assert include, among others: `Too early`, `Only arbitrator`, `Market closed`, `Slippage exceeded`, `Already claimed`. Match those strings where the tests use `revertedWith(...)`.
 
@@ -71,17 +71,17 @@ Revert messages the tests assert include, among others: `Too early`, `Only arbit
 
 ## What each scenario is about
 
-| ID | Idea |
-| --- | --- |
-| **A** | Three-way match result (1X2), then resolve and read `getMarket` status |
-| **B** | Two-sided ETH pool, winner paid net of fee, owner withdraws ETH fees |
-| **C** | Cannot resolve before `resolutionTime` |
-| **D** | Only the arbitrator can resolve |
-| **E** | No new bets at or after the resolution timestamp |
-| **F** | `placeBet` enforces `_minShares` (slippage) |
+| ID    | Idea                                                                         |
+| ----- | ---------------------------------------------------------------------------- |
+| **A** | Three-way match result (1X2), then resolve and read `getMarket` status       |
+| **B** | Two-sided ETH pool, winner paid net of fee, owner withdraws ETH fees         |
+| **C** | Cannot resolve before `resolutionTime`                                       |
+| **D** | Only the arbitrator can resolve                                              |
+| **E** | No new bets at or after the resolution timestamp                             |
+| **F** | `placeBet` enforces `_minShares` (slippage)                                  |
 | **G** | List a position, someone else buys it, that buyer claims if the outcome wins |
-| **H** | Same flows using an ERC20 as collateral |
-| **I** | Losing side still runs through `claimWinnings`; cannot claim twice |
+| **H** | Same flows using an ERC20 as collateral                                      |
+| **I** | Losing side still runs through `claimWinnings`; cannot claim twice           |
 
 ---
 
